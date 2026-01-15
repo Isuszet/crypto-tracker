@@ -1,0 +1,109 @@
+{
+  "trackedTokens": [
+    [
+      "bsc-0x2433092b3554eefc154f5ee3a275ebf2a85f4444",
+      {
+        "chain": "BSC",
+        "buyPrice": 0.0006637,
+        "totalAmount": 9969.783147143376,
+        "symbol": "超级周期",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:30:08.414Z",
+        "tokenAddress": "0x2433092b3554eefc154f5ee3a275ebf2a85f4444",
+        "lastUpdated": "2026-01-11T18:39:06.169Z"
+      }
+    ],
+    [
+      "bsc-0x55d398326f99059ff775485246999027b3197955",
+      {
+        "chain": "BSC",
+        "buyPrice": 17.096,
+        "totalAmount": 243.5255121787516,
+        "symbol": "ARK",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:30:15.415Z",
+        "tokenAddress": "0x55d398326f99059ff775485246999027b3197955",
+        "lastUpdated": "2026-01-11T18:39:10.915Z"
+      }
+    ],
+    [
+      "bsc-0xcb4a1d0b8e6b82b838a8f2ed4c8d9490e5c54444",
+      {
+        "chain": "BSC",
+        "buyPrice": 0.00001552,
+        "totalAmount": 34032.164232539675,
+        "symbol": "MOMO",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:30:25.148Z",
+        "tokenAddress": "0xcb4a1d0b8e6b82b838a8f2ed4c8d9490e5c54444",
+        "lastUpdated": "2026-01-11T18:39:20.395Z"
+      }
+    ],
+    [
+      "solana-So11111111111111111111111111111111111111112",
+      {
+        "chain": "Solana",
+        "buyPrice": 139.11,
+        "totalAmount": 8.343863318000007,
+        "symbol": "SOL",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:44:26.691Z",
+        "tokenAddress": "So11111111111111111111111111111111111111112",
+        "lastUpdated": "2026-01-11T18:15:06.145Z"
+      }
+    ],
+    [
+      "solana-FYt532fCsCuoHd9aaX5QN7pZLUTiSXwEjhBmZijgBAGS",
+      {
+        "chain": "Solana",
+        "buyPrice": 0.0001316,
+        "totalAmount": 122181847.0320369,
+        "symbol": "SEED",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:44:27.308Z",
+        "tokenAddress": "FYt532fCsCuoHd9aaX5QN7pZLUTiSXwEjhBmZijgBAGS",
+        "lastUpdated": "2026-01-11T18:15:05.944Z"
+      }
+    ],
+    [
+      "solana-KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      {
+        "chain": "Solana",
+        "buyPrice": 0.05687,
+        "totalAmount": 60273.864781,
+        "symbol": "KMNO",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:46:27.770Z",
+        "tokenAddress": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+        "lastUpdated": "2026-01-11T17:50:27.163Z"
+      }
+    ],
+    [
+      "solana-9YZZtRDqd9kiJMqgZ8XmFaE1mfK2T4kNpYgW1Nfn9rYV",
+      {
+        "chain": "Solana",
+        "buyPrice": 0.1324,
+        "totalAmount": 2068635.7967629996,
+        "symbol": "CT",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T17:46:28.129Z",
+        "tokenAddress": "9YZZtRDqd9kiJMqgZ8XmFaE1mfK2T4kNpYgW1Nfn9rYV",
+        "lastUpdated": "2026-01-11T17:50:27.255Z"
+      }
+    ],
+    [
+      "solana-a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+      {
+        "chain": "Solana",
+        "buyPrice": 0.1919,
+        "totalAmount": 5.832776,
+        "symbol": "WhiteWhale",
+        "notified": false,
+        "firstBuyTime": "2026-01-11T18:39:02.235Z",
+        "tokenAddress": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+        "lastUpdated": "2026-01-11T18:39:02.235Z"
+      }
+    ]
+  ],
+  "lastSaved": "2026-01-11T18:42:49.994Z"
+}
