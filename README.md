@@ -1,133 +1,91 @@
-# Crypto 2x Profit Tracker - Alchemy Edition
+# Crypto 2x Tracker
 
-Автоматически отслеживает покупки токенов на **Solana** и **BSC** через Alchemy API и присылает уведомления в Telegram когда достигнут 2x!
+Automatically monitors token purchases on **Solana** and **BSC** via Alchemy API and sends Telegram notifications when a 2x profit is reached.
 
-## 🎯 Особенности
+## Features
 
-✅ **Multi-chain**: Solana + BSC в одном боте
-✅ Только Alchemy API (не нужны дополнительные сервисы)
-✅ Автоматическое определение покупок
-✅ Мониторинг цен через DexScreener
-✅ Telegram уведомления с профитом
-✅ Показывает ликвидность токенов
+- **Multi-chain** — Solana + BSC in a single bot
+- **Alchemy API only** — no additional services required
+- **Automatic purchase detection** — detects incoming token transfers
+- **Price monitoring** — checks prices via DexScreener every 60 seconds
+- **Telegram alerts** — notifies you when 2x is reached with P&L in USD
+- **Persistent state** — tracked tokens are saved to `tracker-data.json`
 
-## 📦 Установка
+## Requirements
 
-### 1. Установи Node.js
-Скачай с [nodejs.org](https://nodejs.org/) (версия 18+)
+- Node.js 18+
+- Alchemy account (free tier works)
+- Telegram bot token
 
-### 2. Создай проект
-```bash
-mkdir crypto-tracker
-cd crypto-tracker
-```
+## Setup
 
-### 3. Скопируй файлы
-- `package.json`
-- `config.js`
-- `index.js`
+### 1. Install dependencies
 
-### 4. Установи зависимости
 ```bash
 npm install
 ```
 
-## 🔑 Получение API ключей
+### 2. Get API keys
 
-### Alchemy
-1. Зарегистрируйся на [alchemy.com](https://alchemy.com)
-2. Создай приложение для **Solana Mainnet**
-3. Создай приложение для **BNB Smart Chain**
-4. Скопируй HTTPS URLs для обоих
+**Alchemy:**
+1. Sign up at [alchemy.com](https://alchemy.com)
+2. Create an app for **Solana Mainnet** and another for **BNB Smart Chain**
+3. Copy both HTTPS URLs
 
-Пример URL:
-- Solana: `https://solana-mainnet.g.alchemy.com/v2/YOUR_KEY`
-- BSC: `https://bnb-mainnet.g.alchemy.com/v2/YOUR_KEY`
+**Telegram bot:**
+1. Open [@BotFather](https://t.me/BotFather) and send `/newbot`
+2. Copy the bot token
+3. Get your Chat ID: send a message to your bot, then visit
+   `https://api.telegram.org/bot<TOKEN>/getUpdates` and find `chat.id`
 
-### Telegram Bot
-1. Напиши [@BotFather](https://t.me/BotFather) в Telegram
-2. Создай бота: `/newbot`
-3. Скопируй токен
-
-### Telegram Chat ID
-1. Напиши своему боту любое сообщение
-2. Открой: `https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/getUpdates`
-3. Найди `"chat":{"id": ЧИСЛО}` - это твой chat_id
-
-## ⚙️ Настройка .env
-
-Создай файл `.env` в корне проекта:
+### 3. Create `.env`
 
 ```env
-# Alchemy URLs (полные URLs с ключами!)
 ALCHEMY_SOLANA_URL=https://solana-mainnet.g.alchemy.com/v2/YOUR_KEY
 ALCHEMY_BSC_URL=https://bnb-mainnet.g.alchemy.com/v2/YOUR_KEY
 
-# Кошельки
-SOLANA_WALLET=твой_solana_адрес
-BSC_WALLET=твой_bsc_адрес
+SOLANA_WALLET=your_solana_wallet_address
+BSC_WALLET=your_bsc_wallet_address
 
-# Telegram
-TELEGRAM_BOT_TOKEN=токен_от_botfather
-TELEGRAM_CHAT_ID=твой_chat_id
+TELEGRAM_BOT_TOKEN=your_bot_token
+TELEGRAM_CHAT_ID=your_chat_id
 ```
 
-## 🚀 Запуск
+## Usage
 
 ```bash
 npm start
 ```
 
-Бот запустится и начнёт мониторить!
+The bot will start monitoring your wallets immediately.
 
-## 📊 Что делает
+## How It Works
 
-1. **Мониторит кошельки** на Solana и BSC через Alchemy
-2. **Определяет покупки** по Transfer событиям
-3. **Сохраняет цену входа** через DexScreener
-4. **Проверяет цены** каждые 60 секунд
-5. **Отправляет уведомление** когда достигнут 2x
-6. **Показывает профит** в долларах
-7. **Автоматически сохраняет данные** в `tracker-data.json`
+1. **Monitors wallets** on Solana and BSC via Alchemy webhooks / polling
+2. **Detects purchases** from Transfer events
+3. **Saves entry price** via DexScreener at the time of purchase
+4. **Checks prices** every 60 seconds
+5. **Sends a Telegram notification** when the 2x target is hit
+6. **Reports P&L** in USD
 
-## ⚙️ Настройки
+## Configuration
 
-В `config.js` можно изменить следующие параметры:
-- `checkInterval`: частота проверки цен (по умолчанию: 60000 мс = 60 секунд)
-- `profitMultiplier`: множитель профита (по умолчанию: 2.0 = 2x, можно установить 3.0 для 3x и т.д.)
-- `transactionCheckInterval`: частота проверки новых покупок (по умолчанию: 120000 мс = 2 минуты)
-- `maxSolanaSignatures`: количество последних транзакций Solana для проверки (по умолчанию: 5)
-- `maxBSCBlocks`: количество блоков BSC для проверки (по умолчанию: 50)
-- `dataFile`: файл для сохранения данных (по умолчанию: `./tracker-data.json`)
+Edit `config.js` to adjust:
 
-## 🔧 Troubleshooting
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `checkInterval` | `60000` ms | How often to check prices |
+| `profitMultiplier` | `2.0` | Target profit multiplier (2 = 2x) |
+| `transactionCheckInterval` | `120000` ms | How often to check for new purchases |
+| `maxSolanaSignatures` | `5` | Last N Solana transactions to scan |
+| `maxBSCBlocks` | `50` | Last N BSC blocks to scan |
 
-**Токены не обнаруживаются:**
-- Проверь правильность Alchemy URLs
-- Убедись что кошельки правильные
-- Проверь что есть недавние транзакции
+## Notes
 
-**Цены не обновляются:**
-- Проверь что токен есть на DexScreener
-- Некоторые новые токены появляются с задержкой
+- **DexScreener**: 300 req/min on free tier — sufficient for normal use
+- **Alchemy free tier**: sufficient for personal use
+- Tracker state is saved in `tracker-data.json` (excluded from git)
 
-**Telegram не работает:**
-- Проверь bot token и chat_id
-- Убедись что написал боту сообщение
+## License
 
-## 📝 Примечания
-
-- **Solana**: Alchemy поддерживает до 1000 транзакций за запрос
-- **BSC**: Мониторинг через Transfer events (ERC-20)
-- **DexScreener**: 300 запросов/минуту (бесплатно)
-- **Alchemy Free Tier**: достаточно для использования
-
-## 🛡️ Безопасность
-
-- Никогда не делись API ключами
-- Не коммить .env файл в Git
-- Используй .gitignore для .env
-
-## 🎉 Удачной торговли!
-
-Если есть вопросы или нужна помощь - пиши!
+MIT — free for personal use.
