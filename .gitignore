@@ -25,3 +25,8 @@ Thumbs.db
 
 # Optional: если не хочешь коммитить свои данные о токенах
 # tracker-data.json
+
+# Claude AI files
+.claude/
+CLAUDE.md
+CONTEXT.md
